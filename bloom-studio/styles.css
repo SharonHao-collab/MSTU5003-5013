@@ -892,6 +892,236 @@ input[type="range"] {
 .background-section h2 {
   font-size: 12px;
 }
+.vase-customizer {
+  margin: 18px 0 24px;
+  padding: 17px 0 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.vase-control-heading,
+.vase-material-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vase-control-heading > div {
+  min-width: 0;
+}
+.vase-kicker,
+.vase-dialog-kicker {
+  display: block;
+  color: #89937d;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  margin-bottom: 5px;
+}
+.vase-control-heading strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#viewAllVaseColors {
+  border: 0;
+  border-bottom: 1px solid #8c9a80;
+  background: none;
+  padding: 3px 0;
+  color: #66765d;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.vase-main-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px 7px;
+  margin-top: 15px;
+}
+.vase-color-chip {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.vase-color-chip > span {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #fafaf5;
+  outline: 1px solid #d7dbcf;
+  box-shadow: inset 0 0 0 1px #fff4;
+}
+.vase-color-chip:hover > span {
+  transform: scale(1.1);
+}
+.vase-color-chip.active > span {
+  outline: 2px solid #718267;
+  outline-offset: 3px;
+}
+.vase-color-chip.active:after {
+  content: "✓";
+  position: absolute;
+  color: #455641;
+  font-size: 10px;
+  text-shadow: 0 1px 2px #fff;
+}
+.vase-material-heading {
+  margin-top: 20px;
+  align-items: center;
+}
+.vase-material-heading .vase-kicker {
+  margin: 0;
+}
+#vaseMaterialName {
+  color: #788471;
+  font-family: var(--serif);
+  font-size: 12px;
+}
+.vase-materials {
+  display: grid;
+  gap: 6px;
+  margin-top: 11px;
+}
+.vase-material {
+  width: 100%;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border: 1px solid #dde1d5;
+  border-radius: 5px;
+  background: #f7f7f0;
+  text-align: left;
+}
+.vase-material:hover,
+.vase-material.active {
+  background: #edf1e5;
+  border-color: #a9b59e;
+}
+.vase-material strong,
+.vase-material small {
+  display: block;
+}
+.vase-material strong {
+  font-size: 10px;
+  font-weight: 500;
+}
+.vase-material small {
+  margin-top: 3px;
+  color: #939b8b;
+  font-size: 8px;
+}
+.material-sample {
+  position: relative;
+  width: 24px;
+  height: 33px;
+  justify-self: center;
+  border-radius: 45% 45% 32% 32% / 25% 25% 15% 15%;
+  background: linear-gradient(90deg, #fff7, transparent 35%, #0002),
+    var(--sample-color);
+  box-shadow: 0 3px 4px #263d3017;
+}
+.material-sample:before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -3px;
+  width: 12px;
+  height: 6px;
+  border-radius: 50%;
+  background: inherit;
+}
+.material-sample.clear-glass { opacity: .58; box-shadow: inset 0 0 0 1px #fff9, 0 3px 5px #405b5f26; }
+.material-sample.frosted-glass { opacity: .72; filter: saturate(.6) brightness(1.12); }
+.material-sample.glossy-ceramic { box-shadow: inset 4px 0 4px #fff8, 0 3px 5px #263d3024; }
+.material-sample.matte-ceramic { filter: saturate(.75); box-shadow: inset 3px 0 5px #fff3; }
+.material-sample.porcelain { filter: brightness(1.1); box-shadow: inset 4px 0 3px #fff9; }
+.material-sample.terracotta { background-image: radial-gradient(#3f241626 .7px, transparent .8px), linear-gradient(90deg, #fff4, transparent 38%, #0002); background-size: 4px 4px, auto; }
+.vase-control-note {
+  margin: 13px 0 0;
+  color: #979e8f;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.vase-object img {
+  filter: drop-shadow(0 7px 6px #26372c22);
+}
+.vase-object.material-clear-glass img { opacity: .82; }
+.vase-object.material-frosted-glass img { opacity: .9; filter: drop-shadow(0 6px 7px #52686c25) saturate(.75); }
+.vase-object.material-glossy-ceramic img { filter: drop-shadow(0 8px 6px #26372c30) contrast(1.03); }
+.vase-object.material-matte-ceramic img { filter: drop-shadow(0 7px 7px #26372c24) saturate(.86); }
+.vase-object.material-terracotta img { filter: drop-shadow(0 8px 6px #53362828) saturate(.9); }
+.vase-glint {
+  position: absolute;
+  left: 27%;
+  top: 18%;
+  width: 9%;
+  height: 48%;
+  border-radius: 50%;
+  background: linear-gradient(#fff0, #fff9 30%, #fff2);
+  opacity: .6;
+  pointer-events: none;
+}
+.material-matte-ceramic .vase-glint,
+.material-terracotta .vase-glint { opacity: .18; }
+.vase-color-dialog {
+  width: min(760px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 42px 46px 34px;
+}
+.vase-color-dialog > h2 { margin-bottom: 6px; }
+.vase-color-dialog > p { margin-top: 0; max-width: 610px; }
+.vase-dialog-selection {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  margin: 19px 0 24px;
+  border: 1px solid #e0e3d8;
+  border-radius: 7px;
+  background: #f6f6ef;
+}
+#vaseDialogPreview {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  outline: 1px solid #d6dacd;
+}
+.vase-dialog-selection strong,
+.vase-dialog-selection small { display: block; }
+.vase-dialog-selection strong { font-family: var(--serif); font-weight: 400; }
+.vase-dialog-selection small { margin-top: 4px; color: #8a9381; letter-spacing: 1px; }
+.vase-color-groups { display: grid; gap: 24px; }
+.vase-color-groups section { border-top: 1px solid #e2e4da; padding-top: 15px; }
+.vase-color-groups h3 { margin: 0 0 12px; font-size: 10px; font-weight: 500; letter-spacing: 1.4px; color: #7f8976; text-transform: uppercase; }
+.vase-color-groups section > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.vase-library-color {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  gap: 1px 9px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+.vase-library-color:hover,
+.vase-library-color.active { border-color: #b5c0a9; background: #eef1e8; }
+.vase-library-color > span { grid-row: 1 / 3; width: 27px; height: 27px; border-radius: 50%; border: 2px solid #fff; outline: 1px solid #d5d9ce; }
+.vase-library-color strong { font-size: 9px; font-weight: 500; }
+.vase-library-color small { color: #92998a; font-size: 8px; letter-spacing: .5px; }
+.vase-dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 28px; }
+.vase-dialog-actions button { min-width: 150px; }
 .swatch {
   width: 25px;
   height: 25px;
@@ -1251,6 +1481,12 @@ dialog .saved-card {
   .subbar-note {
     display: none;
   }
+}
+@media (max-width: 760px) {
+  .vase-color-dialog { padding: 36px 20px 24px; }
+  .vase-color-groups section > div { grid-template-columns: repeat(2, 1fr); }
+  .vase-dialog-actions { flex-direction: column-reverse; }
+  .vase-dialog-actions button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

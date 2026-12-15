@@ -246,6 +246,35 @@
           </div>
           <div id="selectionControls" hidden>
             <div class="selected-info" id="selectedInfo"></div>
+            <section id="vaseCustomizer" class="vase-customizer" hidden>
+              <div class="vase-control-heading">
+                <div>
+                  <span class="vase-kicker">VASE COLOR</span>
+                  <strong id="vaseColorName">Clear Glass</strong>
+                </div>
+                <button type="button" id="viewAllVaseColors">
+                  View all colors
+                </button>
+              </div>
+              <div
+                id="vaseMainColors"
+                class="vase-main-colors"
+                aria-label="Recommended vase colors"
+              ></div>
+              <div class="vase-material-heading">
+                <span class="vase-kicker">VASE FINISH</span>
+                <span id="vaseMaterialName">Clear Glass</span>
+              </div>
+              <div
+                id="vaseMaterials"
+                class="vase-materials"
+                aria-label="Vase material"
+              ></div>
+              <p class="vase-control-note">
+                Color and finish work together. Highlights and shadows stay
+                visible for a natural, dimensional result.
+              </p>
+            </section>
             <div class="control-group" id="sizeGroup">
               <label for="size">Size <output id="sizeValue">100%</output></label
               ><input
@@ -759,6 +788,43 @@
           Back to my bouquet <span>✿</span>
         </button>
       </section>
+    </dialog>
+
+    <dialog
+      id="vaseColorDialog"
+      class="vase-color-dialog"
+      aria-labelledby="vaseColorDialogTitle"
+    >
+      <button
+        id="vaseColorClose"
+        class="modal-close"
+        type="button"
+        aria-label="Close color library"
+      >
+        ×
+      </button>
+      <span class="vase-dialog-kicker">THE VASE COLOR LIBRARY</span>
+      <h2 id="vaseColorDialogTitle">Find its perfect shade.</h2>
+      <p>
+        Twelve easy favorites live in the studio. Explore the extended palette
+        here when you want something a little more specific.
+      </p>
+      <div class="vase-dialog-selection">
+        <span id="vaseDialogPreview" aria-hidden="true"></span>
+        <div>
+          <strong id="vaseDialogColorName"></strong>
+          <small id="vaseDialogColorCode"></small>
+        </div>
+      </div>
+      <div id="vaseColorGroups" class="vase-color-groups"></div>
+      <div class="vase-dialog-actions">
+        <button type="button" id="vaseColorCancel" class="soft-btn">
+          Keep current color
+        </button>
+        <button type="button" id="vaseColorApply" class="primary-btn">
+          Apply color
+        </button>
+      </div>
     </dialog>
 
     <dialog id="modal">

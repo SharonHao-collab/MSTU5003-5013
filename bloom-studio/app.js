@@ -95,6 +95,70 @@ let items = [],
   demoTimer,
   demoAnimations = [];
 const colors = ["#f8f7f0", "#e8eddf", "#f1e4e0", "#e8edf1", "#273d32"];
+const VASE_MAIN_COLORS = [
+  ["clear-glass", "Clear Glass", "#DDECEF"],
+  ["milk-white", "Milk White", "#F3EFE6"],
+  ["champagne", "Champagne", "#F9E4C5"],
+  ["blush-beige", "Blush Beige", "#D9C9C1"],
+  ["rosy-brown", "Rosy Brown", "#D3968C"],
+  ["dusty-rose", "Dusty Rose", "#C4A19F"],
+  ["sage-green", "Sage Green", "#A8B5A2"],
+  ["moss-green", "Moss Green", "#839958"],
+  ["dark-green", "Dark Green", "#0A3323"],
+  ["midnight-green", "Midnight Green", "#105666"],
+  ["powder-blue", "Powder Blue", "#C5D6E5"],
+  ["dusty-purple", "Dusty Purple", "#91869A"],
+];
+const VASE_COLOR_GROUPS = {
+  "Neutral & Porcelain": [
+    ["soft-ivory", "Soft Ivory", "#FBF9EC"],
+    ["beige", "Beige", "#F7F4D5"],
+    ["warm-greige", "Warm Greige", "#B9A897"],
+    ["soft-taupe", "Soft Taupe", "#AD9274"],
+    ["warm-gray", "Warm Gray", "#AAA0A0"],
+    ["stone-beige", "Stone Beige", "#BDAEA0"],
+    ["soft-porcelain", "Soft Porcelain", "#DED9D4"],
+    ["matte-black", "Matte Black", "#242523"],
+  ],
+  "Garden Greens": [
+    ["brunswick-green", "Brunswick Green", "#1B4436"],
+    ["deep-olive", "Deep Olive Green", "#343E02"],
+    ["bright-moss", "Bright Moss Green", "#88A33B"],
+    ["charcoal-olive", "Charcoal Olive", "#70716D"],
+  ],
+  "Rose & Earth": [
+    ["buff", "Buff", "#DDAD8A"],
+    ["amber-glass", "Amber Glass", "#B9783E"],
+    ["terracotta", "Terracotta", "#B9684F"],
+    ["cocoa-brown", "Cocoa Brown", "#927359"],
+    ["ochre-gold", "Ochre Gold", "#E0BA62"],
+    ["burgundy", "Burgundy", "#702F3B"],
+  ],
+  "Blue & Lavender": [
+    ["paynes-gray", "Payne’s Gray", "#5B758C"],
+    ["cobalt-blue", "Cobalt Blue", "#315A8C"],
+    ["pale-lavender", "Pale Lavender", "#C9BED5"],
+  ],
+  "Seasonal Notes": [
+    ["butter-yellow", "Butter Yellow", "#E8D28A"],
+    ["blush-pink", "Blush Pink", "#D584BD"],
+    ["warm-cream", "Warm Cream", "#F1DCA7"],
+  ],
+};
+const VASE_MATERIALS = [
+  ["clear-glass", "Clear Glass", "Light-catching and transparent"],
+  ["frosted-glass", "Frosted Glass", "Soft, quiet translucency"],
+  ["glossy-ceramic", "Glossy Ceramic", "A natural polished highlight"],
+  ["matte-ceramic", "Matte Ceramic", "Velvety color and soft shadow"],
+  ["porcelain", "Porcelain", "Fine, luminous and delicate"],
+  ["terracotta", "Terracotta", "Warm, tactile handmade grain"],
+];
+const ALL_VASE_COLORS = [
+  ...VASE_MAIN_COLORS,
+  ...Object.values(VASE_COLOR_GROUPS).flat(),
+];
+const vaseStyleCache = new Map();
+let pendingVaseColor = "clear-glass";
 const tutorials = [
   {
     title: "It starts with one flower",
@@ -165,6 +229,12 @@ function escapeHtml(s) {
 function snapshot() {
   return JSON.stringify({ items, bg, name: $("workName").value });
 }
+function normalizeVaseItem(n) {
+  if (n.id !== 0) return n;
+  n.vaseColor ||= "clear-glass";
+  n.vaseMaterial ||= "clear-glass";
+  return n;
+}
 function checkpoint() {
   history.push(snapshot());
   if (history.length > 70) history.shift();
@@ -177,7 +247,7 @@ function setDirty() {
 }
 function restore(s) {
   const a = JSON.parse(s);
-  items = a.items;
+  items = a.items.map(normalizeVaseItem);
   bg = a.bg;
   $("workName").value = a.name;
   selected = null;
@@ -203,7 +273,7 @@ function sizeOf(f, h = f.h) {
 }
 function newItem(id, x = 300, y = 320, overrides = {}) {
   const f = flowerById(id);
-  return {
+  return normalizeVaseItem({
     uid: ++uid,
     id,
     x,
@@ -212,7 +282,7 @@ function newItem(id, x = 300, y = 320, overrides = {}) {
     rotation: 0,
     ...sizeOf(f),
     ...overrides,
-  };
+  });
 }
 function seed() {
   items = [
@@ -312,12 +382,77 @@ $("search").oninput = renderLibrary;
 function itemStyle(n) {
   return `left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;transform:translate(-50%,-50%) rotate(${n.rotation}deg) scale(${n.size / 100})`;
 }
+function vaseColorById(id) {
+  return ALL_VASE_COLORS.find((color) => color[0] === id) || VASE_MAIN_COLORS[0];
+}
+function hexToRgb(hex) {
+  const value = parseInt(hex.slice(1), 16);
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+}
+function styledVaseSource(n) {
+  normalizeVaseItem(n);
+  const color = vaseColorById(n.vaseColor);
+  const key = `${color[2]}-${n.vaseMaterial}`;
+  if (vaseStyleCache.has(key)) return vaseStyleCache.get(key);
+  const im = images.get(0);
+  if (!im?.complete || !im.naturalWidth) return vase.src;
+  const canvas = document.createElement("canvas");
+  canvas.width = im.naturalWidth;
+  canvas.height = im.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  const settings = {
+    "clear-glass": ["grayscale(.25) brightness(1.12) contrast(1.05)", 0.32, 0.72],
+    "frosted-glass": ["grayscale(.35) brightness(1.16) contrast(.88)", 0.42, 0.84],
+    "glossy-ceramic": ["grayscale(.55) contrast(1.08)", 0.7, 1],
+    "matte-ceramic": ["grayscale(.7) contrast(.9) brightness(1.03)", 0.78, 1],
+    porcelain: ["grayscale(.65) brightness(1.14) contrast(1.02)", 0.58, 1],
+    terracotta: ["sepia(.25) grayscale(.35) contrast(.94)", 0.72, 1],
+  }[n.vaseMaterial] || ["grayscale(.6)", 0.68, 1];
+  ctx.filter = settings[0];
+  ctx.drawImage(im, 0, 0);
+  ctx.filter = "none";
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.globalAlpha = settings[1];
+  ctx.fillStyle = color[2];
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const [r, g, b] = hexToRgb(color[2]);
+  const highlight = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  highlight.addColorStop(0, `rgba(${r},${g},${b},.08)`);
+  highlight.addColorStop(0.32, "rgba(255,255,255,.34)");
+  highlight.addColorStop(0.48, "rgba(255,255,255,.04)");
+  highlight.addColorStop(0.82, "rgba(0,0,0,.18)");
+  highlight.addColorStop(1, "rgba(0,0,0,.05)");
+  ctx.globalAlpha = n.vaseMaterial === "matte-ceramic" ? 0.42 : 0.72;
+  ctx.fillStyle = highlight;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (n.vaseMaterial === "terracotta") {
+    ctx.globalAlpha = 0.13;
+    for (let i = 0; i < 850; i += 1) {
+      ctx.fillStyle = i % 2 ? "#fff" : "#4f2c1f";
+      ctx.fillRect(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height,
+        1.2,
+        1.2,
+      );
+    }
+  }
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.globalAlpha = settings[2];
+  ctx.drawImage(im, 0, 0);
+  const result = canvas.toDataURL("image/png");
+  vaseStyleCache.set(key, result);
+  return result;
+}
+function objectImage(n) {
+  return n.id === 0 ? styledVaseSource(n) : flowerById(n.id).src;
+}
 function renderObjects() {
   const host = $("flowerObjects");
   host.innerHTML = items
     .map(
       (n) =>
-        `<div class="flower-object ${selected === n.uid ? "selected" : ""}" data-uid="${n.uid}" id="${selected === n.uid ? "selected-flower" : "obj-" + n.uid}" style="${itemStyle(n)}" role="button" tabindex="0" aria-label="On canvas: ${flowerById(n.id).name}"><img src="${flowerById(n.id).src}" alt="">${selected === n.uid ? '<span class="object-handle" data-handle="scale" title="Drag to resize"></span><span class="object-handle rotate-handle" data-handle="rotate" title="Drag to rotate"></span>' : ""}</div>`,
+        `<div class="flower-object ${n.id === 0 ? `vase-object material-${n.vaseMaterial}` : ""} ${selected === n.uid ? "selected" : ""}" data-uid="${n.uid}" id="${selected === n.uid ? "selected-flower" : "obj-" + n.uid}" style="${itemStyle(n)}" role="button" tabindex="0" aria-label="On canvas: ${flowerById(n.id).name}"><img src="${objectImage(n)}" alt="">${n.id === 0 ? '<span class="vase-glint" aria-hidden="true"></span>' : ""}${selected === n.uid ? '<span class="object-handle" data-handle="scale" title="Drag to resize"></span><span class="object-handle rotate-handle" data-handle="rotate" title="Drag to rotate"></span>' : ""}</div>`,
     )
     .join("");
   $("canvasEmpty").hidden = items.length > 0;
@@ -332,18 +467,35 @@ function renderControls() {
   if (n) {
     const f = flowerById(n.id);
     $("selectedInfo").innerHTML =
-      `<img src="${f.src}" alt=""><span>${f.name}</span>`;
+      `<img src="${objectImage(n)}" alt=""><span>${f.name}</span>`;
     $("size").value = n.size;
     $("sizeValue").textContent = Math.round(n.size) + "%";
     $("rotation").value = n.rotation;
     $("rotationValue").textContent = Math.round(n.rotation) + "°";
+  }
+  const isVase = n?.id === 0;
+  $("vaseCustomizer").hidden = !isVase;
+  if (isVase) {
+    normalizeVaseItem(n);
+    const color = vaseColorById(n.vaseColor);
+    const material = VASE_MATERIALS.find((entry) => entry[0] === n.vaseMaterial);
+    $("vaseColorName").textContent = `${color[1]} · ${color[2]}`;
+    $("vaseMaterialName").textContent = material?.[1] || "Clear Glass";
+    $("vaseMainColors").innerHTML = VASE_MAIN_COLORS.map(
+      ([id, name, hex]) =>
+        `<button type="button" class="vase-color-chip ${id === n.vaseColor ? "active" : ""}" data-vase-color="${id}" title="${name} · ${hex}" aria-label="${name}, ${hex}" aria-pressed="${id === n.vaseColor}"><span style="background:${hex}"></span></button>`,
+    ).join("");
+    $("vaseMaterials").innerHTML = VASE_MATERIALS.map(
+      ([id, name, description]) =>
+        `<button type="button" class="vase-material ${id === n.vaseMaterial ? "active" : ""}" data-vase-material="${id}" aria-pressed="${id === n.vaseMaterial}"><span class="material-sample ${id}" style="--sample-color:${color[2]}"></span><span><strong>${name}</strong><small>${description}</small></span></button>`,
+    ).join("");
   }
   $("layers").innerHTML = items
     .slice()
     .reverse()
     .map(
       (n) =>
-        `<button class="layer-row ${n.uid === selected ? "selected" : ""}" data-layer="${n.uid}" aria-label="Select layer: ${flowerById(n.id).name}"><img src="${flowerById(n.id).src}" alt=""><span>${flowerById(n.id).name}</span><span>⋮⋮</span></button>`,
+        `<button class="layer-row ${n.uid === selected ? "selected" : ""}" data-layer="${n.uid}" aria-label="Select layer: ${flowerById(n.id).name}"><img src="${objectImage(n)}" alt=""><span>${flowerById(n.id).name}</span><span>⋮⋮</span></button>`,
     )
     .join("");
   $("layerCount").textContent = items.length;
@@ -356,6 +508,68 @@ function renderControls() {
     )
     .join("");
 }
+$('vaseMainColors').onclick = (e) => {
+  const button = e.target.closest('[data-vase-color]');
+  const n = items.find((item) => item.uid === selected && item.id === 0);
+  if (!button || !n) return;
+  checkpoint();
+  n.vaseColor = button.dataset.vaseColor;
+  render();
+};
+$('vaseMaterials').onclick = (e) => {
+  const button = e.target.closest('[data-vase-material]');
+  const n = items.find((item) => item.uid === selected && item.id === 0);
+  if (!button || !n) return;
+  checkpoint();
+  n.vaseMaterial = button.dataset.vaseMaterial;
+  render();
+};
+function renderVaseColorDialog() {
+  const selectedColor = vaseColorById(pendingVaseColor);
+  $('vaseDialogColorName').textContent = selectedColor[1];
+  $('vaseDialogColorCode').textContent = selectedColor[2];
+  $('vaseDialogPreview').style.background = selectedColor[2];
+  $('vaseColorGroups').innerHTML = Object.entries(VASE_COLOR_GROUPS)
+    .map(
+      ([group, palette]) =>
+        `<section><h3>${group}</h3><div>${palette
+          .map(
+            ([id, name, hex]) =>
+              `<button type="button" class="vase-library-color ${id === pendingVaseColor ? "active" : ""}" data-library-color="${id}" aria-pressed="${id === pendingVaseColor}"><span style="background:${hex}"></span><strong>${name}</strong><small>${hex}</small></button>`,
+          )
+          .join("")}</div></section>`,
+    )
+    .join("");
+}
+$('viewAllVaseColors').onclick = () => {
+  const n = items.find((item) => item.uid === selected && item.id === 0);
+  if (!n) return;
+  pendingVaseColor = n.vaseColor;
+  renderVaseColorDialog();
+  $('vaseColorDialog').showModal();
+};
+$('vaseColorGroups').onclick = (e) => {
+  const button = e.target.closest('[data-library-color]');
+  if (!button) return;
+  pendingVaseColor = button.dataset.libraryColor;
+  renderVaseColorDialog();
+};
+function closeVaseColorDialog() {
+  $('vaseColorDialog').close();
+}
+$('vaseColorClose').onclick = closeVaseColorDialog;
+$('vaseColorCancel').onclick = closeVaseColorDialog;
+$('vaseColorApply').onclick = () => {
+  const n = items.find((item) => item.uid === selected && item.id === 0);
+  if (!n) return closeVaseColorDialog();
+  checkpoint();
+  n.vaseColor = pendingVaseColor;
+  closeVaseColorDialog();
+  render();
+};
+$('vaseColorDialog').addEventListener('click', (e) => {
+  if (e.target === $('vaseColorDialog')) closeVaseColorDialog();
+});
 function render() {
   renderObjects();
   renderControls();
@@ -809,7 +1023,7 @@ $("openSaved").onclick = () => {
     `<h2>A little happiness, saved</h2><p>Your most recent bouquet, saved right here in this browser.</p><div class="saved-card"><div>${escapeHtml(data.name)}<small>${data.items.filter((n) => n.id !== 0).length} stems · ${new Date(data.savedAt).toLocaleDateString("en-US")}</small></div><span>✿</span></div><div class="modal-actions"><button class="primary-btn" id="resumeSaved">Keep creating</button></div>`,
   );
   $("resumeSaved").onclick = () => {
-    items = data.items;
+    items = data.items.map(normalizeVaseItem);
     uid = Math.max(uid, ...items.map((n) => n.uid));
     bg = data.bg;
     selected = null;
@@ -835,7 +1049,8 @@ async function renderBouquetCanvas(scene = items, sceneBg = bg) {
   ctx.fillStyle = colors[sceneBg];
   ctx.fillRect(0, 0, 600, 680);
   for (const n of scene) {
-    const im = images.get(n.id);
+    const im = n.id === 0 ? new Image() : images.get(n.id);
+    if (n.id === 0) im.src = styledVaseSource(n);
     if (!im.complete)
       await new Promise((resolve, reject) => {
         im.onload = resolve;

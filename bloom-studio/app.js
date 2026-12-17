@@ -159,57 +159,243 @@ const ALL_VASE_COLORS = [
 ];
 const vaseStyleCache = new Map();
 let pendingVaseColor = "clear-glass";
-const tutorials = [
-  {
-    title: "It starts with one flower",
-    text: "Drag the highlighted Pink Lily onto the canvas. Clicking it works, too.",
-    target: "flower-32",
-    panel: "library",
-    event: "add32",
+const FLORAL_STYLES = {
+  french: {
+    title: "French Natural Style",
+    cn: "法式自然风",
+    description:
+      "Romantic, light and intentionally undone. Stems keep their natural direction instead of forming a perfect outline.",
+    palette: ["#F9E4C5", "#D3968C", "#C9BED5", "#839958"],
+    composition: "Airy asymmetry · relaxed height changes · soft negative space",
+    vase: "Vintage ceramic or clear glass with a softly curved silhouette",
+    flowers: "Rose, peony, ranunculus · sweet pea, daisy, lace flower, eucalyptus",
+    libraryIds: [32, 16, 47, 48, 17],
+    vaseColor: "champagne",
+    vaseMaterial: "clear-glass",
+    tips: [
+      "Begin with one romantic focal stem and let its natural bend set the direction.",
+      "Place the focal flower slightly off-center; a little imbalance creates ease.",
+      "Keep the focal bloom generous, but leave breathing room around its petals.",
+      "A gentle lean feels more natural than a perfectly upright stem.",
+      "Bring the focal flower forward without hiding the loose greenery behind it.",
+      "Pair the focal flower with a paler bloom at a different height.",
+      "Finish with an airy accent, leaving a few deliberate gaps between stems.",
+    ],
+    finalTip:
+      "Step back and soften anything that feels too symmetrical. One wandering stem can make the arrangement feel effortless.",
   },
-  {
-    title: "Find its happy place",
-    text: "Drag your Pink Lily into the dotted circle. A small move makes a big difference.",
-    target: "selected-flower",
-    panel: "canvasArea",
-    event: "move",
+  ikebana: {
+    title: "Japanese Ikebana",
+    cn: "日式花道",
+    description:
+      "A study of line, quiet space and the meaning of each stem. The empty areas are as active as the flowers.",
+    palette: ["#A8B5A2", "#FBF9EC", "#BDAEA0", "#702F3B"],
+    composition: "Linear asymmetry · strong directional line · generous empty space",
+    vase: "Shallow vessel, minimal pottery or a slender architectural vase",
+    flowers: "Iris, lily, orchid · branch, long leaf and one restrained accent",
+    libraryIds: [12, 16, 48, 22, 45],
+    vaseColor: "milk-white",
+    vaseMaterial: "matte-ceramic",
+    tips: [
+      "Choose one clear line flower; every stem should have a reason to be present.",
+      "Move the focal stem away from the center and protect the open space beside it.",
+      "Increase scale only enough to make the line legible—restraint is part of the form.",
+      "Use rotation to reveal the stem’s gesture rather than facing every bloom forward.",
+      "Keep the primary line visible and avoid stacking several flowers directly over it.",
+      "Add one contrasting stem at a lower angle to create a quiet relationship.",
+      "Use a single accent sparingly; stop before the empty space disappears.",
+    ],
+    finalTip:
+      "Remove anything that repeats an idea already expressed. Clarity, line and silence are the finishing touches.",
   },
-  {
-    title: "Give it room to bloom",
-    text: "Slide Size to the right. Try 112% or a little more.",
-    target: "sizeGroup",
-    panel: "properties",
-    event: "size",
+  korean: {
+    title: "Korean Floral Style",
+    cn: "韩式花艺",
+    description:
+      "Soft, refined and full of air. Gentle color transitions and small distances between blooms create romance without heaviness.",
+    palette: ["#D584BD", "#E8D28A", "#C5D6E5", "#C9BED5"],
+    composition: "Light volume · soft curves · delicate spacing and layered pastels",
+    vase: "Cream ceramic or a transparent curved glass vase",
+    flowers: "Tulip, ranunculus, rose · lisianthus, sweet pea, baby’s breath",
+    libraryIds: [32, 18, 47, 17, 49],
+    vaseColor: "milk-white",
+    vaseMaterial: "glossy-ceramic",
+    tips: [
+      "Start with a soft-colored focal flower that can anchor a gentle pastel transition.",
+      "Place the first bloom just off-center and keep the silhouette light rather than dense.",
+      "Let the focal flower feel full, while preserving a halo of air around it.",
+      "A subtle curve creates softness; avoid sharp, dramatic angles.",
+      "Keep the hero bloom visible while allowing nearby petals to overlap lightly.",
+      "Add a second pastel bloom with a neighboring hue, not an exact color match.",
+      "Scatter a fine accent lightly to create atmosphere instead of filling every gap.",
+    ],
+    finalTip:
+      "Check the transitions between colors and heights. Soften any abrupt jump with one small, airy stem.",
   },
-  {
-    title: "A little tilt, a little character",
-    text: "Slide Rotation to −10° or less for a gentle lean to the left.",
-    target: "rotationGroup",
-    panel: "properties",
-    event: "rotate",
+  english: {
+    title: "English Garden Style",
+    cn: "英式花园风",
+    description:
+      "Abundant and layered, as if several plants grew together in a garden border. Variety is held together by natural rhythm.",
+    palette: ["#D3968C", "#91869A", "#E8D28A", "#839958"],
+    composition: "Full volume · layered depth · clustered color with lively edges",
+    vase: "Vintage porcelain, wide-mouth vase or a classical garden vessel",
+    flowers: "Garden rose, peony, dahlia, hydrangea · delphinium, foxglove, daisy, greenery",
+    libraryIds: [14, 30, 39, 28, 47, 48],
+    vaseColor: "soft-ivory",
+    vaseMaterial: "porcelain",
+    tips: [
+      "Begin with a generous mass flower to establish the garden’s center of gravity.",
+      "Set the first bloom slightly low, leaving room for taller flowers to rise behind it.",
+      "A fuller focal bloom supports the abundant garden character.",
+      "Use a small tilt so the cluster grows outward rather than forming a rigid dome.",
+      "Keep the mass flower forward, with taller line flowers creating depth behind it.",
+      "Add a contrasting vertical flower to build a second layer of height and color.",
+      "Finish with a small accent and greenery around the edges—not only in the center.",
+    ],
+    finalTip:
+      "Look for depth from front to back. Add variety at the edges, but keep one dominant cluster so abundance still feels intentional.",
   },
-  {
-    title: "Let your star shine",
-    text: "Click Bring to front to place your Pink Lily in front of the greenery.",
-    target: "layerControls",
-    panel: "properties",
-    event: "front",
+  modern: {
+    title: "Modern Minimalist Style",
+    cn: "现代极简风",
+    description:
+      "Controlled, sculptural and visually precise. Fewer flowers, reduced color and one unmistakable focal gesture create impact.",
+    palette: ["#242523", "#FBF9EC", "#B9A897", "#B9684F"],
+    composition: "Geometric structure · limited palette · one decisive focal point",
+    vase: "Geometric monochrome ceramic or a sculptural statement vessel",
+    flowers: "Calla lily, anthurium, orchid, tulip · one linear leaf or branch",
+    libraryIds: [10, 12, 16, 45, 22],
+    vaseColor: "matte-black",
+    vaseMaterial: "matte-ceramic",
+    tips: [
+      "Choose one sculptural flower with a strong silhouette and clear visual weight.",
+      "Position it decisively off-center; avoid small, uncertain adjustments.",
+      "Scale the focal form boldly enough to read as a single graphic gesture.",
+      "Use a clean angle that reinforces structure rather than softness.",
+      "Keep the focal shape unobstructed and let secondary elements sit clearly behind it.",
+      "Add one contrasting form, not another competing focal flower.",
+      "Finish with a single linear accent and stop while the composition still feels spare.",
+    ],
+    finalTip:
+      "Remove visual noise. If two elements compete, keep the stronger one and let the remaining negative space complete the design.",
   },
-  {
-    title: "Meet its new best friend",
-    text: "Add the highlighted White Calla Lily to the right of your lily. Drag or click.",
-    target: "flower-12",
-    panel: "library",
-    event: "add12",
+};
+const STYLE_VISUALS = {
+  french: {
+    image: "style-images/french-natural.png",
+    keywords: [
+      "Romantic",
+      "Airy",
+      "Organic Composition",
+      "Soft Colors",
+      "Vintage Vase",
+    ],
   },
-  {
-    title: "One last touch of magic",
-    text: "Add the highlighted Baby’s Breath for a soft, airy finishing touch.",
-    target: "flower-47",
-    panel: "library",
-    event: "add47",
+  ikebana: {
+    image: "style-images/japanese-ikebana.png",
+    keywords: [
+      "Asymmetry",
+      "Negative Space",
+      "Natural Lines",
+      "Zen",
+      "Sculptural Form",
+    ],
   },
-];
+  korean: {
+    image: "style-images/korean-floral.png",
+    keywords: [
+      "Soft Pastels",
+      "Delicate Layers",
+      "Dreamy",
+      "Elegant Wrapping",
+      "Subtle Romance",
+    ],
+  },
+  english: {
+    image: "style-images/english-garden.png",
+    keywords: [
+      "Lush",
+      "Abundant",
+      "Seasonal Blooms",
+      "Rich Textures",
+      "Classical Elegance",
+    ],
+  },
+  modern: {
+    image: "style-images/modern-minimalist.png",
+    keywords: [
+      "Clean Lines",
+      "Monochromatic",
+      "Simplicity",
+      "Architectural Form",
+      "Refined Balance",
+    ],
+  },
+};
+let selectedStyleId = null;
+let stylePickerOrigin = "home";
+let tutorials = [];
+function currentStyle() {
+  return FLORAL_STYLES[selectedStyleId] || FLORAL_STYLES.french;
+}
+function buildTutorials(style = currentStyle()) {
+  const [mainId, companionId, accentId] = style.libraryIds;
+  const main = flowerById(mainId).name;
+  const companion = flowerById(companionId).name;
+  const accent = flowerById(accentId).name;
+  return [
+    {
+      title: "It starts with one flower",
+      text: `Drag the highlighted ${main} onto the canvas. Clicking it works, too.`,
+      target: `flower-${mainId}`,
+      panel: "library",
+      event: `add${mainId}`,
+    },
+    {
+      title: "Find its happy place",
+      text: `Move your ${main} into the dotted circle. Its placement begins the ${style.title} composition.`,
+      target: "selected-flower",
+      panel: "canvasArea",
+      event: "move",
+    },
+    {
+      title: "Give it room to bloom",
+      text: "Slide Size to the right. Try 112% or a little more.",
+      target: "sizeGroup",
+      panel: "properties",
+      event: "size",
+    },
+    {
+      title: "A little tilt, a little character",
+      text: "Slide Rotation to −10° or less and watch the line of the arrangement change.",
+      target: "rotationGroup",
+      panel: "properties",
+      event: "rotate",
+    },
+    {
+      title: "Let your star shine",
+      text: `Click Bring to front to keep the ${main} as your visual focus.`,
+      target: "layerControls",
+      panel: "properties",
+      event: "front",
+    },
+    {
+      title: "Meet its new best friend",
+      text: `Add the highlighted ${companion}. It is a style-aware suggestion, not a rule.`,
+      target: `flower-${companionId}`,
+      panel: "library",
+      event: `add${companionId}`,
+    },
+    {
+      title: "One last touch of magic",
+      text: `Add ${accent} as a finishing accent, or explore another flower after the guide.`,
+      target: `flower-${accentId}`,
+      panel: "library",
+      event: `add${accentId}`,
+    },
+  ];
+}
 function showToast(msg) {
   clearTimeout(toastTimer);
   $("toast").textContent = msg;
@@ -225,9 +411,97 @@ function escapeHtml(s) {
       ],
   );
 }
+function styleArtwork(style, styleIndex) {
+  const positions = [
+    [35, 4, 38, 86, -16],
+    [46, 10, 39, 82, 17],
+    [20, 24, 40, 72, -31],
+    [55, 27, 37, 70, 30],
+    [39, 31, 32, 61, 2],
+  ];
+  return (
+    style.libraryIds
+      .slice(0, 5)
+      .map((id, i) => {
+        const [left, top, width, height, rotation] =
+          positions[(i + styleIndex) % positions.length];
+        return `<img class="style-flower style-flower-${i}" src="${flowerById(id).src}" alt="" style="left:${left}%;top:${top}%;width:${width}%;height:${height}%;transform:rotate(${rotation}deg)">`;
+      })
+      .join("") +
+    `<img class="style-vase" src="${vase.src}" alt=""><span class="style-art-line"></span>`
+  );
+}
+function renderStylePicker() {
+  $("styleCards").innerHTML = Object.entries(FLORAL_STYLES)
+    .map(([id, style], index) => {
+      const active = selectedStyleId === id;
+      const visual = STYLE_VISUALS[id];
+      return `<button type="button" class="style-card ${active ? "active" : ""}" data-style="${id}" aria-pressed="${active}">
+        <img class="style-card-image" src="${visual.image}" alt="${style.title} visual reference">
+        <span class="style-card-gradient" aria-hidden="true"></span>
+        <span class="style-card-title">${style.title}</span>
+        <span class="style-card-overlay">
+          <span class="style-card-overline">AESTHETIC NOTES · 0${index + 1}</span>
+          <span class="style-card-keywords">${visual.keywords.join(" · ")}</span>
+        </span>
+        <span class="style-card-check">${active ? "✓ Selected" : ""}</span>
+      </button>`;
+    })
+    .join("");
+  const style = selectedStyleId ? currentStyle() : null;
+  $("styleContinue").disabled = !style;
+  $("styleSelectionSummary").innerHTML = style
+    ? `<strong>${style.title}</strong> · ${style.cn} — recommendations will stay flexible.`
+    : "Choose the style that feels closest to you.";
+}
+function openStylePicker(origin = "home", reset = false) {
+  stylePickerOrigin = origin;
+  if (reset) selectedStyleId = null;
+  if (mode === "tutorial") stopDemo();
+  $("home").hidden = true;
+  $("editor").hidden = true;
+  $("stylePicker").hidden = false;
+  document.body.style.overflow = "";
+  renderStylePicker();
+  window.scrollTo(0, 0);
+}
+function closeStylePicker() {
+  $("stylePicker").hidden = true;
+  if (stylePickerOrigin === "home") {
+    $("home").hidden = false;
+    document.body.style.overflow = "";
+  } else {
+    $("editor").hidden = false;
+    document.body.style.overflow = "hidden";
+    resizeCanvas();
+    if (mode === "tutorial" && step >= 0) setupStep();
+  }
+}
+$("styleCards").onclick = (e) => {
+  const card = e.target.closest("[data-style]");
+  if (!card) return;
+  selectedStyleId = card.dataset.style;
+  renderStylePicker();
+  document
+    .querySelector(`[data-style="${selectedStyleId}"]`)
+    ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+};
+$("styleContinue").onclick = () => {
+  if (!selectedStyleId) return;
+  tutorials = buildTutorials();
+  $("stylePicker").hidden = true;
+  openEditor(true);
+};
+$("styleBack").onclick = closeStylePicker;
+$("restartWithStyle").onclick = () => openStylePicker("tutorial");
 // Undo and redo store complete, serializable scene snapshots.
 function snapshot() {
-  return JSON.stringify({ items, bg, name: $("workName").value });
+  return JSON.stringify({
+    items,
+    bg,
+    name: $("workName").value,
+    styleId: selectedStyleId,
+  });
 }
 function normalizeVaseItem(n) {
   if (n.id !== 0) return n;
@@ -249,6 +523,7 @@ function restore(s) {
   const a = JSON.parse(s);
   items = a.items.map(normalizeVaseItem);
   bg = a.bg;
+  selectedStyleId = a.styleId || selectedStyleId;
   $("workName").value = a.name;
   selected = null;
   setDirty();
@@ -285,18 +560,29 @@ function newItem(id, x = 300, y = 320, overrides = {}) {
   });
 }
 function seed() {
+  const style = currentStyle();
+  const greeneryId =
+    style.libraryIds.find((id) => flowerById(id).category === "Greenery") || 48;
+  const restrained = ["ikebana", "modern"].includes(selectedStyleId);
   items = [
-    newItem(48, 260, 315, {
+    newItem(greeneryId, restrained ? 260 : 250, 315, {
       rotation: -24,
       h: 350,
-      w: sizeOf(flowerById(48), 350).w,
+      w: sizeOf(flowerById(greeneryId), 350).w,
     }),
-    newItem(48, 345, 315, {
-      rotation: 23,
-      h: 330,
-      w: sizeOf(flowerById(48), 330).w,
+    ...(restrained
+      ? []
+      : [
+          newItem(greeneryId, 345, 315, {
+            rotation: 23,
+            h: 330,
+            w: sizeOf(flowerById(greeneryId), 330).w,
+          }),
+        ]),
+    newItem(0, 300, 520, {
+      vaseColor: style.vaseColor,
+      vaseMaterial: style.vaseMaterial,
     }),
-    newItem(0, 300, 520),
   ];
 }
 function canEvent(e) {
@@ -329,7 +615,17 @@ function addFlower(id, x, y) {
     n.x = 335;
     n.y = 245;
     items.unshift(n);
-  } else items.push(n);
+  } else {
+    if (mode === "tutorial" && step === 5) {
+      n.x = 372;
+      n.y = 325;
+    }
+    if (mode === "tutorial" && step === 6) {
+      n.x = 225;
+      n.y = 355;
+    }
+    items.push(n);
+  }
   selected = n.uid;
   render();
   if (mode === "tutorial") advance("add" + id);
@@ -338,17 +634,27 @@ function addFlower(id, x, y) {
 // The library, scene and property controls share a single scene model.
 function renderLibrary() {
   const query = $("search").value.trim();
-  const flowers = flowerData.filter(
+  let flowers = flowerData.filter(
     (f) =>
       (category === "All" || category === f.category) &&
       (!query || f.name.toLowerCase().includes(query.toLowerCase())),
   );
+  const styleIds = selectedStyleId ? currentStyle().libraryIds : [];
+  if (mode === "tutorial") {
+    flowers = flowers.slice().sort((a, b) => {
+      const ai = styleIds.indexOf(a.id);
+      const bi = styleIds.indexOf(b.id);
+      return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    });
+  }
   $("flowerCount").textContent = `${flowerData.length} varieties`;
   $("flowerGrid").innerHTML = flowers.length
     ? flowers
         .map(
-          (f) =>
-            `<button class="flower-card" id="flower-${f.id}" data-flower="${f.id}" aria-label="Add ${f.name}"><span class="add-sign">＋</span><img src="${f.src}" alt=""><span>${f.name}</span></button>`,
+          (f) => {
+            const recommended = mode === "tutorial" && styleIds.includes(f.id);
+            return `<button class="flower-card ${recommended ? "style-recommended" : ""}" id="flower-${f.id}" data-flower="${f.id}" aria-label="Add ${f.name}${recommended ? ", recommended for " + currentStyle().title : ""}">${recommended ? '<span class="style-recommended-badge">STYLE PICK</span>' : ""}<span class="add-sign">＋</span><img src="${f.src}" alt=""><span>${f.name}</span></button>`;
+          },
         )
         .join("")
     : '<p class="panel-caption">No blooms found. Try another name?</p>';
@@ -481,14 +787,18 @@ function renderControls() {
     const material = VASE_MATERIALS.find((entry) => entry[0] === n.vaseMaterial);
     $("vaseColorName").textContent = `${color[1]} · ${color[2]}`;
     $("vaseMaterialName").textContent = material?.[1] || "Clear Glass";
+    const style = selectedStyleId ? currentStyle() : null;
     $("vaseMainColors").innerHTML = VASE_MAIN_COLORS.map(
       ([id, name, hex]) =>
-        `<button type="button" class="vase-color-chip ${id === n.vaseColor ? "active" : ""}" data-vase-color="${id}" title="${name} · ${hex}" aria-label="${name}, ${hex}" aria-pressed="${id === n.vaseColor}"><span style="background:${hex}"></span></button>`,
+        `<button type="button" class="vase-color-chip ${id === n.vaseColor ? "active" : ""} ${style?.vaseColor === id ? "style-pick" : ""}" data-vase-color="${id}" title="${name} · ${hex}${style?.vaseColor === id ? " · Style recommendation" : ""}" aria-label="${name}, ${hex}${style?.vaseColor === id ? ", style recommendation" : ""}" aria-pressed="${id === n.vaseColor}"><span style="background:${hex}"></span></button>`,
     ).join("");
     $("vaseMaterials").innerHTML = VASE_MATERIALS.map(
       ([id, name, description]) =>
-        `<button type="button" class="vase-material ${id === n.vaseMaterial ? "active" : ""}" data-vase-material="${id}" aria-pressed="${id === n.vaseMaterial}"><span class="material-sample ${id}" style="--sample-color:${color[2]}"></span><span><strong>${name}</strong><small>${description}</small></span></button>`,
+        `<button type="button" class="vase-material ${id === n.vaseMaterial ? "active" : ""} ${style?.vaseMaterial === id ? "style-pick" : ""}" data-vase-material="${id}" aria-pressed="${id === n.vaseMaterial}"><span class="material-sample ${id}" style="--sample-color:${color[2]}"></span><span><strong>${name}${style?.vaseMaterial === id ? " · Style pick" : ""}</strong><small>${description}</small></span></button>`,
     ).join("");
+    $("vaseControlNote").innerHTML = style
+      ? `<strong>${style.title} suggestion:</strong> ${style.vase}. These are starting points—you can still choose any color or finish.`
+      : "Color and finish work together. Highlights and shadows stay visible for a natural, dimensional result.";
   }
   $("layers").innerHTML = items
     .slice()
@@ -587,10 +897,13 @@ function focusWorkspace(id) {
 }
 function openEditor(tutorial = false, loaded = false) {
   $("home").hidden = true;
+  $("stylePicker").hidden = true;
   $("editor").hidden = false;
   document.body.style.overflow = "hidden";
   mode = tutorial ? "tutorial" : "free";
-  $("modeLabel").textContent = tutorial ? "Guided tutorial" : "Free studio";
+  $("modeLabel").textContent = tutorial
+    ? `Guided · ${currentStyle().title}`
+    : "Free studio";
   $("help").hidden = tutorial;
   focusWorkspace("canvasArea");
   if (!loaded) {
@@ -615,7 +928,7 @@ function openEditor(tutorial = false, loaded = false) {
     setupStep();
   } else clearTutorial();
 }
-$("startTutorial").onclick = () => openEditor(true);
+$("startTutorial").onclick = () => openStylePicker("home", true);
 $("startFree").onclick = () => openEditor();
 $("backHome").onclick = () => {
   if (dirty) {
@@ -638,6 +951,7 @@ function goHome() {
   clearTutorial();
   mode = "free";
   $("editor").hidden = true;
+  $("stylePicker").hidden = true;
   $("home").hidden = false;
   document.body.style.overflow = "";
   window.scrollTo(0, 0);
@@ -650,10 +964,10 @@ $("help").onclick = () => {
     $("saveStart").onclick = () => {
       if (saveWork()) {
         $("modal").close();
-        openEditor(true);
+        openStylePicker("editor");
       }
     };
-  } else openEditor(true);
+  } else openStylePicker("editor");
 };
 function getArtPoint(x, y) {
   const r = $("artboard").getBoundingClientRect();
@@ -971,6 +1285,7 @@ function saveWork() {
         version: 1,
         items,
         bg,
+        styleId: selectedStyleId,
         name: $("workName").value || "A little happiness",
         savedAt: Date.now(),
       }),
@@ -1015,7 +1330,7 @@ $("openSaved").onclick = () => {
     );
     $("savedStart").onclick = () => {
       $("modal").close();
-      openEditor(true);
+      openStylePicker("home", true);
     };
     return;
   }
@@ -1026,6 +1341,7 @@ $("openSaved").onclick = () => {
     items = data.items.map(normalizeVaseItem);
     uid = Math.max(uid, ...items.map((n) => n.uid));
     bg = data.bg;
+    selectedStyleId = data.styleId || null;
     selected = null;
     history = [];
     future = [];
@@ -1133,6 +1449,25 @@ function applyHighlights() {
     });
   } else $("search").disabled = false;
 }
+function updateStyleCoach() {
+  const style = currentStyle();
+  const selectedFlower = items.find(
+    (item) => item.uid === selected && item.id !== 0,
+  );
+  const anchor = selectedFlower || items.find((item) => item.id !== 0);
+  const suggestions = style.libraryIds
+    .filter((id) => id !== anchor?.id)
+    .slice(0, 3)
+    .map((id) => flowerById(id));
+  $("styleCoachName").textContent = `${style.title} · ${style.cn}`;
+  $("styleCoachTip").textContent = style.tips[step] || style.tips[0];
+  $("styleCoachFlowers").innerHTML = suggestions
+    .map(
+      (flower, index) =>
+        `<span><img src="${flower.src}" alt=""><small>${index === 0 ? "Pair next" : "Also works"}</small><strong>${flower.name}</strong></span>`,
+    )
+    .join("");
+}
 function setupStep() {
   const t = tutorials[step];
   $("tutorialProgress").innerHTML = tutorials
@@ -1142,6 +1477,7 @@ function setupStep() {
     `YOUR FIRST BOUQUET · ${step + 1} / ${tutorials.length}`;
   $("stepTitle").textContent = t.title;
   $("stepText").textContent = t.text;
+  updateStyleCoach();
   $("stepFeedback").textContent = step
     ? "Beautifully done. One little step at a time."
     : "Follow the cursor. Give it a try.";
@@ -1231,6 +1567,7 @@ function advance(event) {
   setupStep();
 }
 function finishTutorial() {
+  const finishedStyle = currentStyle();
   clearTutorial();
   mode = "free";
   $("modeLabel").textContent = "Free studio";
@@ -1249,7 +1586,7 @@ function finishTutorial() {
     setTimeout(() => p.remove(), 4200);
   }
   openModal(
-    '<div class="finish-content"><span class="finish-mark">✿</span><p class="eyebrow" style="justify-content:center">YOUR FIRST LITTLE BLOOM</p><h2>Look what you made.</h2><p>From one little stem to a bouquet of your own.<br>You can now add, move, resize, rotate and layer your flowers.</p><div class="modal-actions"><button class="primary-btn" id="finishSave">Save this bouquet</button><button class="soft-btn" id="finishFree">Keep creating</button></div><button class="text-btn" id="finishRestart" style="margin-top:18px;font-size:12px;color:#8a967b">Make another bouquet</button></div>',
+    `<div class="finish-content"><span class="finish-mark">✿</span><p class="eyebrow" style="justify-content:center">YOUR FIRST LITTLE BLOOM</p><h2>Look what you made.</h2><p>From one little stem to a bouquet of your own.<br>You explored the principles of ${finishedStyle.title}.</p><div class="finish-style-note"><span>ONE LAST STYLE NOTE · ${finishedStyle.cn}</span><p>${finishedStyle.finalTip}</p><small>Keep it, bend it, or mix it with another style—the arrangement is still yours.</small></div><div class="modal-actions"><button class="primary-btn" id="finishSave">Save this bouquet</button><button class="soft-btn" id="finishFree">Keep creating</button></div><button class="text-btn" id="finishRestart" style="margin-top:18px;font-size:12px;color:#8a967b">Try another style</button></div>`,
   );
   $("finishSave").onclick = () => {
     saveWork();
@@ -1258,7 +1595,7 @@ function finishTutorial() {
   $("finishFree").onclick = () => $("modal").close();
   $("finishRestart").onclick = () => {
     $("modal").close();
-    openEditor(true);
+    openStylePicker("editor");
   };
 }
 $("exitTutorial").onclick = () => {

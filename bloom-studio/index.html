@@ -149,6 +149,41 @@
         <button class="text-btn" id="aboutBtn">About the studio</button>
       </footer>
     </section>
+    <section id="stylePicker" class="style-picker" hidden>
+      <header class="style-picker-nav">
+        <button class="brand brand-button" id="styleBack" type="button">
+          <svg><use href="#flower-mark" /></svg
+          ><span>bloom<small>THE FLOWER STUDIO</small></span>
+        </button>
+        <div class="style-picker-step">
+          <span>GUIDED MODE · STEP 1</span>
+          <strong>Find your floral direction</strong>
+        </div>
+        <span class="style-picker-count">5 distinct styles</span>
+      </header>
+      <main class="style-picker-main">
+        <div class="style-picker-intro">
+          <p class="eyebrow"><span></span> BEFORE THE FIRST STEM</p>
+          <h1>Your Aesthetic Preferences</h1>
+          <p>
+            Explore five distinct visual languages before arranging your first
+            stem. Your choice will shape thoughtful recommendations—not rules.
+          </p>
+        </div>
+        <div id="styleCards" class="style-cards"></div>
+      </main>
+      <footer class="style-picker-footer">
+        <div>
+          <span class="style-footer-mark">✿</span>
+          <span id="styleSelectionSummary"
+            >Choose the style that feels closest to you.</span
+          >
+        </div>
+        <button id="styleContinue" class="primary-btn" type="button" disabled>
+          Start with this style <span>→</span>
+        </button>
+      </footer>
+    </section>
     <section id="editor" hidden>
       <header class="editor-header">
         <button class="brand brand-button" id="backHome">
@@ -270,7 +305,7 @@
                 class="vase-materials"
                 aria-label="Vase material"
               ></div>
-              <p class="vase-control-note">
+              <p class="vase-control-note" id="vaseControlNote">
                 Color and finish work together. Highlights and shadows stay
                 visible for a natural, dimensional result.
               </p>
@@ -343,6 +378,14 @@
         </div>
         <h3 id="stepTitle"></h3>
         <p id="stepText"></p>
+        <aside class="style-coach" id="styleCoach">
+          <div class="style-coach-heading">
+            <span id="styleCoachName"></span>
+            <button id="restartWithStyle" type="button">Change style</button>
+          </div>
+          <p id="styleCoachTip"></p>
+          <div id="styleCoachFlowers" class="style-coach-flowers"></div>
+        </aside>
         <div class="tutorial-footer">
           <span id="stepFeedback" aria-live="polite"
             >Follow the cursor. Give it a try.</span

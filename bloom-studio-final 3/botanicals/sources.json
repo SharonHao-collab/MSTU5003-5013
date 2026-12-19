@@ -1,0 +1,137 @@
+[
+  {
+    "file": "botanicals/vegetation_clover_02.png",
+    "name": "Clover Leaf",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_fern_01.png",
+    "name": "Fern · Upright Frond",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_fern_08.png",
+    "name": "Fern · Open Frond",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_leaf_dandelion_03.png",
+    "name": "Dandelion Leaf",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_smallplant_03.png",
+    "name": "Five-leaf Sprig",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_smallplant_21.png",
+    "name": "Compound Leaf Sprig",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_10.png",
+    "name": "Fine Leafy Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_14.png",
+    "name": "Two-tone Leafy Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_16b.png",
+    "name": "Upright Leafy Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_17.png",
+    "name": "Broad-leaf Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_25.png",
+    "name": "Slender Leafy Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/vegetation_tree_branch_30.png",
+    "name": "Serrated Leafy Branch",
+    "author": "para / paramecij",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/zantedeschia-aethiopica-002-png",
+    "name": "White Calla Lily · Upright",
+    "author": "Amada44",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zantedeschia_aethiopica_002.png",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/clematis20090812-510-png",
+    "name": "Violet Clematis · Leafy Stem",
+    "author": "Clematis20090812_510.jpg: Bff\nderivative work: Bff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clematis20090812_510.png",
+    "changes": "None"
+  },
+  {
+    "file": "botanicals/kleines-schneegl-cken-png",
+    "name": "Snowdrop · Arching Stem",
+    "author": "User:aka",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kleines_Schneegl%C3%B6cken.png",
+    "changes": "None"
+  }
+]
